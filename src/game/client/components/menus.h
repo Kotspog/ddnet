@@ -578,7 +578,6 @@ protected:
 
 	// found in menus_settings_credits.cpp
 	void RenderSettingsCredits(CUIRect MainView);
-    void RenderSettingsCredits(CUIRect MainView);
     void RenderSettingsKatClient(CUIRect MainView);
 
 
