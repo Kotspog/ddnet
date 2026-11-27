@@ -578,6 +578,9 @@ protected:
 
 	// found in menus_settings_credits.cpp
 	void RenderSettingsCredits(CUIRect MainView);
+    void RenderSettingsCredits(CUIRect MainView);
+    void RenderSettingsKatClient(CUIRect MainView);
+
 
 	// found in menus_settings_ddnet.cpp
 	void RenderSettingsDDNet(CUIRect MainView);
@@ -717,6 +720,7 @@ public:
 		SETTINGS_DDNET,
 		SETTINGS_ASSETS,
 		SETTINGS_CREDITS,
+        SETTINGS_KATCLIENT,
 
 		SETTINGS_LENGTH,
 	};
