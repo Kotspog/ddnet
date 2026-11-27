@@ -51,7 +51,8 @@ void CMenus::RenderSettings(CUIRect MainView)
 		Localize("Sound"),
 		Localize("DDNet"),
 		Localize("Assets"),
-		Localize("Credits")};
+		Localize("Credits"),
+        "KATCLIENT"};
 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
 
 	for(int i = 0; i < SETTINGS_LENGTH; i++)
@@ -120,6 +121,12 @@ void CMenus::RenderSettings(CUIRect MainView)
 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_CREDITS);
 		RenderSettingsCredits(MainView);
 	}
+		else if(g_Config.m_UiSettingsPage == SETTINGS_KATCLIENT)
+{
+    GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_DDNET);
+    RenderSettingsKatClient(MainView);
+}
+
 	else
 	{
 		dbg_assert_failed("ui_settings_page invalid");
@@ -400,4 +407,14 @@ bool CMenus::RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alp
 		*pColor = Color.Pack(Alpha);
 	}
 	return PrevPackedColor != *pColor;
+}
+void CMenus::RenderSettingsKatClient(CUIRect MainView)
+{
+    CUIRect Label;
+    MainView.HSplitTop(30.0f, &Label, &MainView);
+    Ui()->DoLabel(&Label, "KATCLIENT Settings", 22.0f, TEXTALIGN_ML);
+
+    MainView.HSplitTop(10.0f, nullptr, &MainView);
+    MainView.HSplitTop(24.0f, &Label, &MainView);
+    Ui()->DoLabel(&Label, "Welcome to KATCLIENT! Add your custom features here.", 15.0f, TEXTALIGN_ML);
 }
