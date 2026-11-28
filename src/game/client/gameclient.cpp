@@ -2552,18 +2552,14 @@ void CGameClient::ApplyPreInputs(int Tick, bool Direct, CGameWorld &GameWorld)
 			const CNetMsg_Sv_PreInput PreInput = m_aClients[ClientId].m_aPreInputs[Tick % 200];
 			if(PreInput.m_IntendedTick != Tick)
 				continue;
-// KATCLIENT: AvoidFreeze Logic
-// ИСПРАВЛЕННЫЙ ВАРИАНТ
-// Проверяем, что это локальный игрок. 
-// Используем m_LocalClientID (без m_Snap) и pChar->GetCID()
-if(g_Config.m_ClAvoidFreeze && pChar && pChar->GetCID() == m_LocalClientID)
-{
-    // Обращаемся к ядру персонажа для проверки заморозки
-    if(pChar->Core().m_IsInFreeze) 
+    // KATCLIENT: AvoidFreeze Logic (Corrected)
+    if(g_Config.m_ClAvoidFreeze && pChar && pChar->GetCID() == m_LocalClientID)
     {
-        Input.m_Direction *= -1; // Инвертируем направление
+        if(pChar->Core().m_IsInFreeze)
+        {
+            Input.m_Direction *= -1; // Теперь Input уже существует
+        }
     }
-}
 			CNetObj_PlayerInput Input = {0};
 			Input.m_Direction = PreInput.m_Direction;
 			Input.m_TargetX = PreInput.m_TargetX;
