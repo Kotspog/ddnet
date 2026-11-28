@@ -425,7 +425,7 @@ void CMenus::RenderSettingsKatClient(CUIRect MainView)
     
     // Отрисовываем чекбокс
     static int s_AvoidFreezeCheckbox = 0;
-    if(Ui()->DoButton_CheckBox(&s_AvoidFreezeCheckbox, "Avoid Freeze)", g_Config.m_ClAvoidFreeze, &CheckboxRect))
+    if(DoButton_CheckBox(&s_AvoidFreezeCheckbox, "Avoid Freeze", g_Config.m_ClAvoidFreeze, &CheckboxRect))
     {
         g_Config.m_ClAvoidFreeze ^= 1; // Переключаем 0/1
     }
