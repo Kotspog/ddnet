@@ -416,5 +416,18 @@ void CMenus::RenderSettingsKatClient(CUIRect MainView)
 
     MainView.HSplitTop(10.0f, nullptr, &MainView);
     MainView.HSplitTop(24.0f, &Label, &MainView);
-    Ui()->DoLabel(&Label, "Welcome to KATCLIENT! Add your custom features here.", 15.0f, TEXTALIGN_ML);
-}
+    Ui()->DoLabel(&Label, "Killer.", 15.0f, TEXTALIGN_ML);
+    // --- Начало блока AvoidFreeze ---
+    
+    // Создаем область для чекбокса
+    CUIRect CheckboxRect;
+    MainView.HSplitTop(20.0f, &CheckboxRect, &MainView); // Отрезаем 20 пикселей сверху
+    
+    // Отрисовываем чекбокс
+    static int s_AvoidFreezeCheckbox = 0;
+    if(Ui()->DoButton_CheckBox(&s_AvoidFreezeCheckbox, "Avoid Freeze)", g_Config.m_ClAvoidFreeze, &CheckboxRect))
+    {
+        g_Config.m_ClAvoidFreeze ^= 1; // Переключаем 0/1
+    }
+    
+}  // --- Конец блока AvoidFreeze ---
