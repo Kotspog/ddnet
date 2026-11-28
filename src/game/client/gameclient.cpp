@@ -2553,25 +2553,17 @@ void CGameClient::ApplyPreInputs(int Tick, bool Direct, CGameWorld &GameWorld)
 			if(PreInput.m_IntendedTick != Tick)
 				continue;
 // KATCLIENT: AvoidFreeze Logic
-if(g_Config.m_ClAvoidFreeze && ClientID == m_Snap.m_LocalClientID)
+// ИСПРАВЛЕННЫЙ ВАРИАНТ
+// Проверяем, что это локальный игрок. 
+// Используем m_LocalClientID (без m_Snap) и pChar->GetCID()
+if(g_Config.m_ClAvoidFreeze && pChar && pChar->GetCID() == m_LocalClientID)
 {
-    // Проверяем, не заморожен ли персонаж (или находится ли в зоне риска)
-    // pChar - это указатель на вашего персонажа, который объявлен выше в строке 2546
-    if(pChar && pChar->m_IsInFreeze) 
+    // Обращаемся к ядру персонажа для проверки заморозки
+    if(pChar->Core().m_IsInFreeze) 
     {
-        // Если персонаж заморожен, мы можем принудительно изменить направление ввода,
-        // чтобы отвести его назад (симуляция отхода).
-        // ВНИМАНИЕ: Это меняет только локальное предсказание, сервер все равно считает вас замороженным.
-        
-        // Инвертируем направление (отход назад)
-      Input.m_Direction = PreInput.m_Direction; // <-- Ваши изменения затираются!; 
-        
-        // Опционально: можно также отключить прыжок, если он ведет к заморозке
-        // pChar->m_Input.m_Jump = 0;
+        Input.m_Direction *= -1; // Инвертируем направление
     }
 }
-// Конец логики KATCLIENT
-			//convert preinput to input
 			CNetObj_PlayerInput Input = {0};
 			Input.m_Direction = PreInput.m_Direction;
 			Input.m_TargetX = PreInput.m_TargetX;
